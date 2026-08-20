@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DOROX'$ BANK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-glow"></div>
+            <div class="logo">
+                <span class="logo-icon">💎</span>
+                <h1 class="logo-text">DOROX'$ BANK</h1>
+            </div>
+            <div class="status-badge">
+                <span class="pulse"></span>
+                ONLINE
+            </div>
+        </header>
+
+        <!-- Карточка баланса -->
+        <div class="balance-card">
+            <div class="balance-card-shine"></div>
+            <p class="balance-label">ТЕКУЩИЙ БАЛАНС</p>
+            <h2 class="balance-amount" id="balance">0 ₽</h2>
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="progress-percent">0%</span>
+                    <span id="progress-goal">Цель: 100 000 ₽</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="balance-stats">
+                <div class="stat">
+                    <span class="stat-icon">📈</span>
+                    <span class="stat-value" id="stat-income">+0 ₽</span>
+                    <span class="stat-label">Доходы</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-icon">📉</span>
+                    <span class="stat-value" id="stat-expense">-0 ₽</span>
+                    <span class="stat-label">Расходы</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-value" id="stat-achievements">0</span>
+                    <span class="stat-label">Ачивки</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="actions">
+            <button class="action-btn income" id="btn-income">
+                <span class="btn-icon">➕</span>
+                <span class="btn-text">Пополнить</span>
+            </button>
+            <button class="action-btn expense" id="btn-expense">
+                <span class="btn-icon">➖</span>
+                <span class="btn-text">Потратить</span>
+            </button>
+        </div>
+
+        <!-- Быстрые суммы -->
+        <div class="quick-amounts">
+            <p class="section-title">БЫСТРЫЕ СУММЫ</p>
+            <div class="amount-grid">
+                <button class="amount-btn" data-amount="100" data-type="income">+100</button>
+                <button class="amount-btn" data-amount="500" data-type="income">+500</button>
+                <button class="amount-btn" data-amount="1000" data-type="income">+1K</button>
+                <button class="amount-btn" data-amount="5000" data-type="income">+5K</button>
+                <button class="amount-btn expense" data-amount="100" data-type="expense">-100</button>
+                <button class="amount-btn expense" data-amount="500" data-type="expense">-500</button>
+                <button class="amount-btn expense" data-amount="1000" data-type="expense">-1K</button>
+                <button class="amount-btn expense" data-amount="5000" data-type="expense">-5K</button>
+            </div>
+        </div>
+
+        <!-- График -->
+        <div class="chart-card">
+            <p class="section-title">ДИНАМИКА БАЛАНСА</p>
+            <canvas id="balanceChart"></canvas>
+        </div>
+
+        <!-- Категории -->
+        <div class="categories-card">
+            <p class="section-title">РАСХОДЫ ПО КАТЕГОРИЯМ</p>
+            <div id="categories-list"></div>
+        </div>
+
+        <!-- История -->
+        <div class="history-card">
+            <p class="section-title">ПОСЛЕДНИЕ ОПЕРАЦИИ</p>
+            <div id="history-list"></div>
+        </div>
+
+        <!-- Навигация -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Главная</span>
+            </button>
+            <button class="nav-btn" data-tab="stats">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Статистика</span>
+            </button>
+            <button class="nav-btn" data-tab="achievements">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Ачивки</span>
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Настройки</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Модальное окно ввода суммы -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Введи сумму</h3>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-wrapper">
+                    <input type="number" id="amount-input" placeholder="0" step="any" min="0">
+                    <span class="currency">₽</span>
+                </div>
+                <div class="category-select" id="category-select">
+                    <button class="category-btn" data-category="🍕 Еда">🍕 Еда</button>
+                    <button class="category-btn" data-category="🚗 Транспорт">🚗 Транспорт</button>
+                    <button class="category-btn" data-category="🏠 Жильё">🏠 Жильё</button>
+                    <button class="category-btn" data-category="🎮 Развлечения">🎮 Развлечения</button>
+                    <button class="category-btn" data-category="💊 Здоровье">💊 Здоровье</button>
+                    <button class="category-btn" data-category="🛍 Шопинг">🛍 Шопинг</button>
+                    <button class="category-btn" data-category="📚 Образование">📚 Образование</button>
+                    <button class="category-btn" data-category="📦 Другое">📦 Другое</button>
+                </div>
+                <button class="modal-submit" id="modal-submit">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
